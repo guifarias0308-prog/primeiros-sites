@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILKSONG</title>
+    <link rel="shortcut icon" href="favicon2.ico" type="image/x-icon">
+    <style>
+        h1{color: red;
+        background-color: rgb(0, 0, 0);
+        text-align: center;}
+
+        .rks{color:red;
+        background-color:black;
+        text-align: center;}
+        body {align-items: center;
+        margin: 0;
+        height: 100vh;
+        justify-content: center;
+    background-image: url(silk2.jpg);
+background-size:cover;
+background-position:center;
+background-repeat: no-repeat;font-family: Arial, sans-serif;}
+        
+    </style>
+</head>
+<body>
+    <h1>SILKSONG EM MENOS DE UM DIA!!</h1>
+    <h1 class="hks">Hollow knight:Silksong esta para lançar amanha dia 03/09/25</h1>
+    <div style="text-align: center;">
+    <img class="hks" src="silk.jpeg" alt="silksong ">
+    </div>
+    <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Timer Vermelho</title>
+  <style>
+    body {
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+
+    #timer {
+      font-size: 72px;
+      color: red;
+      font-weight: bold;
+      background-color: black;
+    }
+
+    h1 {
+      font-size: 32px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tempo restante até amanhã às 11:00</h1>
+  <div id="timer">00:00:00</div>
+
+  <script>
+    function getAlvo() {
+      const agora = new Date();
+      const alvo = new Date();
+
+      // Define o alvo para amanhã às 11:00
+      alvo.setDate(agora.getDate() + 1);
+      alvo.setHours(11, 0, 0, 0); // 11:00:00.000
+
+      return alvo;
+    }
+
+    const alvo = getAlvo();
+
+    function atualizarTimer() {
+      const agora = new Date();
+      const diferenca = alvo - agora;
+
+      if (diferenca <= 0) {
+        document.getElementById("timer").innerHTML = "00:00:00";
+        clearInterval(intervalo);
+        return;
+      }
+
+      const horas = Math.floor((diferenca / (1000 * 60 * 60)) % 24);
+      const minutos = Math.floor((diferenca / (1000 * 60)) % 60);
+      const segundos = Math.floor((diferenca / 1000) % 60);
+
+      document.getElementById("timer").innerHTML =
+        `${String(horas).padStart(2, '0')}:${String(minutos).padStart(2, '0')}:${String(segundos).padStart(2, '0')}`;
+    }
+
+    // Atualiza imediatamente e a cada segundo
+    atualizarTimer();
+    const intervalo = setInterval(atualizarTimer, 1000);
+  </script>
+
+</body>
+</html>
